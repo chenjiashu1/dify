@@ -6,8 +6,8 @@ export type Item = {
 }
 
 export type I18nText = {
-  'en-US': string
   'zh-Hans': string
+  'en-US': string
   'pt-BR': string
   'es-ES': string
   'fr-FR': string

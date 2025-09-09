@@ -571,6 +571,10 @@ const translation = {
     thinking: 'Thinking...',
     thought: 'Thought',
     resend: 'Resend',
+    selectAssistant: 'Select Assistant',
+    questionAssistant: 'Question Assistant',
+    reportAssistant: 'Report Assistant',
+    analysisAssistant: 'Analysis Assistant',
   },
   promptEditor: {
     placeholder: 'Write your prompt word here, enter \'{\' to insert a variable, enter \'/\' to insert a prompt content block',

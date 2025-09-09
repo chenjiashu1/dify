@@ -68,6 +68,7 @@ const ChatInputArea = ({
   } = useTextAreaHeight()
   const [query, setQuery] = useState('')
   const [showVoiceInput, setShowVoiceInput] = useState(false)
+  const [selectedAssistant, setSelectedAssistant] = useState('')
   const filesStore = useFileStore()
   const {
     handleDragFileEnter,
@@ -98,9 +99,12 @@ const ChatInputArea = ({
         return
       }
       if (checkInputsForm(inputs, inputsForm)) {
-        onSend(query, files)
+        // 如果选择了助理，将助理名称格式化后与用户输入内容一起发送
+        const messageToSend = selectedAssistant ? `@${selectedAssistant}@ ${query}` : query
+        onSend(messageToSend, files)
         setQuery('')
         setFiles([])
+        setSelectedAssistant('') // 发送后重置助理选择
       }
     }
   }
@@ -175,6 +179,19 @@ const ChatInputArea = ({
         )}
       >
         <div className='relative max-h-[158px] overflow-y-auto overflow-x-hidden px-[9px] pt-[9px]'>
+          {/* 助理选择下拉框 */}
+          <div className='mb-2'>
+            <select
+              value={selectedAssistant}
+              onChange={e => setSelectedAssistant(e.target.value)}
+              className='focus:ring-components-button-primary-hover w-full rounded-lg border border-components-panel-border bg-components-panel-bg px-3 py-2 text-sm text-text-secondary focus:outline-none focus:ring-1'
+            >
+              <option value=''>选择助理</option>
+              <option value='问数助理'>问数助理</option>
+              <option value='报表助理'>报表助理</option>
+              <option value='报告助理'>报告助理</option>
+            </select>
+          </div>
           <FileListInChatInput fileConfig={visionConfig!} />
           <div
             ref={wrapperRef}

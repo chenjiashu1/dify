@@ -571,6 +571,10 @@ const translation = {
     thinking: '深度思考中...',
     thought: '已深度思考',
     resend: '重新发送',
+    selectAssistant: '选择助理',
+    questionAssistant: '问数助理',
+    reportAssistant: '报表助理',
+    analysisAssistant: '报告助理',
   },
   promptEditor: {
     placeholder: '在这里写你的提示词，输入\'{\' 插入变量、输入\'/\' 插入提示内容块',
